@@ -1,103 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peehu & Utsav Gaming Hub</title>
+<title>Peehu & Utsav Gaming Hub</title><style>
+* { box-sizing: border-box; }
 
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#6a11cb,#ff5ca8);
-  color:white;
-  text-align:center;
-  min-height:100vh;
-  padding:20px;
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #241044, #8e44ad, #e84393);
+  min-height: 100vh;
 }
-h1{font-size:30px}
-.subtitle{color:#ffe1f2}
-.card{
-  background:rgba(255,255,255,.17);
-  border:1px solid rgba(255,255,255,.3);
-  border-radius:20px;
-  padding:18px;
-  margin:15px auto;
-  max-width:500px;
-}
-.games{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-button{
-  border:0;
-  border-radius:14px;
-  padding:15px;
-  font-size:16px;
-  font-weight:bold;
-  background:#fff;
-  color:#8b20b9;
-  cursor:pointer;
-}
-.game{
-  min-height:90px;
-}
-input{
-  padding:13px;
-  border:0;
-  border-radius:10px;
-  width:65%;
-  margin:5px;
-}
-#screen{display:none}
-#message{font-size:19px;margin:20px}
-</style>
-</head>
 
-<body>
+h1 { margin-top: 25px; }
 
-<div id="home">
-  <h1>💜 Peehu & Utsav 💗</h1>
-  <p class="subtitle">Our Little Gaming World 🎮</p>
+.card {
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+}
 
-<div class="card">
-<h2>🎮 Choose Your Game</h2>
-<div class="games">
-<button onclick="openGame('Love Quiz')">💗 Love Quiz</button>
-<button onclick="openGame('Truth or Dare')">🎯 Truth or Dare</button>
-<button onclick="openGame('Tic Tac Toe')">⭕ Tic Tac Toe</button>
-<button onclick="openGame('Guess My Answer')">🤔 Guess My Answer</button>
-<button onclick="openGame('Draw & Guess')">🎨 Draw & Guess</button>
-<button onclick="openGame('Who Knows Whom Better')">🥰 Who Knows Whom Better</button>
-</div>
-</div>
-<html>
+input {
+  width: 90%;
+  padding: 13px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-</head>
-<script>
+button {
+  padding: 12px 18px;
+  margin: 6px;
+  border: none;
+  border-radius: 10px;
+  background: #ffb6d9;
+  color: #45104f;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-console.log("Peehu & Utsav Gaming Hub ready!");
-</script>
-<body>
-  <h1>Peehu & Utsav Gaming Hub 🎮</h1>
-  <div>
-  <input id="playerName" placeholder="Apna naam likho">
+.games {
+  display: flex;
+  flex-direction: column;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 8px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+#board button {
+  height: 80px;
+  font-size: 30px;
+  margin: 0;
+  background: white;
+}
+</style></head><body><h1>💜 Peehu & Utsav 💗</h1>
+<p>Our Little Gaming World 🎮</p><div class="card">
+  <h2>🎮 Choose Your Game</h2>
+  <div class="games">
+    <button onclick="openGame('Love Quiz')">Love Quiz 💗</button>
+    <button onclick="openGame('Truth or Dare')">Truth or Dare 🎯</button>
+    <button onclick="openGame('Tic Tac Toe')">Tic Tac Toe ❌⭕</button>
+    <button onclick="openGame('Guess My Answer')">Guess My Answer 💭</button>
+    <button onclick="openGame('Draw & Guess')">Draw & Guess 🎨</button>
+    <button onclick="openGame('Who Knows Whom Better')">Who Knows Whom Better 💞</button>
+  </div>
+</div><div class="card">
+  <h2>🌍 Play Together Online</h2>
+  <input id="playerName" placeholder="Enter your name">
+  <br>
   <button onclick="createRoom()">Create Room</button>
-  <br><br>
-  <input id="roomCode" placeholder="Room code likho">
+  <br>
+  <input id="roomCode" placeholder="Enter room code">
+  <br>
   <button onclick="joinRoom()">Join Room</button>
-  <p id="status"></p>
-</div>
-<p>Welcome Peehu & Utsav!</p>
-<script type="module">
+  <p id="status">Create or join a room 🎮</p>
+</div><div class="card" id="gameArea">
+  <p>Choose a game to start 💜</p>
+</div><script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+import {
+  getDatabase,
+  ref,
+  set,
+  get,
+  update,
+  onValue
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA-ZwLjjad0XqQP3UE6G7A1xHQqKEKvivA",
@@ -111,48 +111,242 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+
+let multiplayerRoom = "";
+let mySymbol = "X";
+let currentPlayer = "X";
+let board = ["","","","","","","","",""];
+let gameActive = true;
+let stopListening = null;
+let winner = "";
+
+const wins = [
+  [0,1,2], [3,4,5], [6,7,8],
+  [0,3,6], [1,4,7], [2,5,8],
+  [0,4,8], [2,4,6]
+];
+
+function renderBoard() {
+  const area = document.getElementById("gameArea");
+
+  area.innerHTML = `
+    <h2>⭕ Tic Tac Toe ❌</h2>
+    <div id="board">
+      ${board.map((value, i) =>
+        `<button onclick="playMove(${i})">${value}</button>`
+      ).join("")}
+    </div>
+    <h3 id="turn"></h3>
+    <button onclick="resetGame()">Restart</button>
+  `;
+
+  updateTurn();
+}
+
+function updateTurn() {
+  const turn = document.getElementById("turn");
+  if (!turn) return;
+
+  if (winner === "Draw") {
+    turn.innerText = "Match Draw! 🤝";
+  } else if (winner) {
+    turn.innerText = winner + " wins! 🎉";
+  } else {
+    turn.innerText = currentPlayer + " ki baari";
+  }
+}
+
+function checkWinner() {
+  for (const combo of wins) {
+    if (combo.every(i => board[i] === currentPlayer)) {
+      return currentPlayer;
+    }
+  }
+
+  if (!board.includes("")) return "Draw";
+
+  return "";
+}
+
+window.openGame = function(name) {
+  if (name === "Tic Tac Toe") {
+    multiplayerRoom = "";
+    mySymbol = "X";
+    currentPlayer = "X";
+    board = ["","","","","","","","",""];
+    gameActive = true;
+    winner = "";
+
+    if (stopListening) {
+      stopListening();
+      stopListening = null;
+    }
+
+    renderBoard();
+  } else {
+    document.getElementById("gameArea").innerHTML =
+      `<h2>${name}</h2><p>Ye game abhi ban raha hai! 💜</p>`;
+  }
+};
+
 window.createRoom = async function() {
   const name = document.getElementById("playerName").value.trim();
+  const status = document.getElementById("status");
 
   if (!name) {
     alert("Pehle apna naam likho!");
     return;
   }
 
-  const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+  try {
+    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
 
-  await set(ref(db, "rooms/" + code), {
-  player1: name,
-  player2: "",
-  status: "waiting"
-});
+    await set(ref(db, "rooms/" + code), {
+      player1: name,
+      player2: "",
+      status: "waiting",
+      board: ["","","","","","","","",""],
+      currentPlayer: "X",
+      winner: ""
+    });
 
-document.getElementById("status").innerText = "Room Code: " + code;
+    status.innerText = "Room Code: " + code + " — Peehu ko bhejo! 💜";
+
+    startOnlineGame(code, "X");
+
+  } catch (error) {
+    status.innerText = "Error: " + error.message;
+  }
 };
+
 window.joinRoom = async function() {
   const name = document.getElementById("playerName").value.trim();
   const code = document.getElementById("roomCode").value.trim().toUpperCase();
+  const status = document.getElementById("status");
 
   if (!name || !code) {
-    alert("Naam aur Room Code dono likho!");
+    alert("Naam aur room code dono likho!");
     return;
   }
 
-  const roomRef = ref(db, "rooms/" + code);
-  const snapshot = await get(roomRef);
+  try {
+    const roomRef = ref(db, "rooms/" + code);
+    const snapshot = await get(roomRef);
 
-  if (!snapshot.exists()) {
-    alert("Room nahi mila!");
-    return;
+    if (!snapshot.exists()) {
+      status.innerText = "Room nahi mila!";
+      return;
+    }
+
+    const data = snapshot.val();
+
+    if (data.player2) {
+      status.innerText = "Room pehle se full hai!";
+      return;
+    }
+
+    await update(roomRef, {
+      player2: name,
+      status: "playing"
+    });
+
+    status.innerText = "Room join ho gaya! 🎮";
+
+    startOnlineGame(code, "O");
+
+  } catch (error) {
+    status.innerText = "Error: " + error.message;
   }
+};
 
-  await set(ref(db, "rooms/" + code + "/player2"), name);
+function startOnlineGame(code, symbol) {
+  multiplayerRoom = code;
+  mySymbol = symbol;
+  gameActive = true;
+  winner = "";
+
+  if (stopListening) stopListening();
 
   document.getElementById("status").innerText =
-    "Room join ho gaya! 🎮";
+    "Room: " + code + " | You are " + symbol;
+
+  renderBoard();
+  listenOnlineGame(code);
+}
+
+function listenOnlineGame(code) {
+  const roomRef = ref(db, "rooms/" + code);
+
+  stopListening = onValue(roomRef, snapshot => {
+    const data = snapshot.val();
+
+    if (!data) return;
+
+    board = data.board || ["","","","","","","","",""];
+    currentPlayer = data.currentPlayer || "X";
+    winner = data.winner || "";
+    gameActive = !winner;
+
+    renderBoard();
+  });
+}
+
+window.playMove = async function(i) {
+  if (!gameActive || board[i] !== "") return;
+
+  if (multiplayerRoom && currentPlayer !== mySymbol) return;
+
+  const oldPlayer = currentPlayer;
+  board[i] = oldPlayer;
+
+  const result = checkWinner();
+
+  if (result) {
+    winner = result;
+    gameActive = false;
+  }
+
+  currentPlayer = oldPlayer === "X" ? "O" : "X";
+
+  if (multiplayerRoom) {
+    try {
+      await update(ref(db, "rooms/" + multiplayerRoom), {
+        board: board,
+        currentPlayer: currentPlayer,
+        winner: winner
+      });
+    } catch (error) {
+      document.getElementById("status").innerText =
+        "Move error: " + error.message;
+    }
+  } else {
+    renderBoard();
+  }
 };
-document.body.insertAdjacentHTML("beforeend", "<p>Firebase code loaded! ✅</p>");
-console.log("Firebase connected!");
-</script>
-</body>
+
+window.resetGame = async function() {
+  board = ["","","","","","","","",""];
+  currentPlayer = "X";
+  winner = "";
+  gameActive = true;
+
+  if (multiplayerRoom) {
+    try {
+      await update(ref(db, "rooms/" + multiplayerRoom), {
+        board: board,
+        currentPlayer: "X",
+        winner: ""
+      });
+    } catch (error) {
+      document.getElementById("status").innerText =
+        "Reset error: " + error.message;
+    }
+  } else {
+    renderBoard();
+  }
+};
+
+console.log("Firebase code loaded!");
+
+</script></body>
 </html>
