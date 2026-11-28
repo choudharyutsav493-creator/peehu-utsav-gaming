@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peehu & Utsav Gaming Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#6a11cb,#ff5ca8);
+  color:white;
+  text-align:center;
+  min-height:100vh;
+  padding:20px;
+}
+h1{font-size:30px}
+.subtitle{color:#ffe1f2}
+.card{
+  background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:20px;
+  padding:18px;
+  margin:15px auto;
+  max-width:500px;
+}
+.games{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+button{
+  border:0;
+  border-radius:14px;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  background:#fff;
+  color:#8b20b9;
+  cursor:pointer;
+}
+.game{
+  min-height:90px;
+}
+input{
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  width:65%;
+  margin:5px;
+}
+#screen{display:none}
+#message{font-size:19px;margin:20px}
+</style>
+</head>
+
+<body>
+
+<div id="home">
+  <h1>💜 Peehu & Utsav 💗</h1>
+  <p class="subtitle">Our Little Gaming World 🎮</p>
+
+<div class="card">
+<h2>🎮 Choose Your Game</h2>
+<div class="games">
+<button onclick="openGame('Love Quiz')">💗 Love Quiz</button>
+<button onclick="openGame('Truth or Dare')">🎯 Truth or Dare</button>
+<button onclick="openGame('Tic Tac Toe')">⭕ Tic Tac Toe</button>
+<button onclick="openGame('Guess My Answer')">🤔 Guess My Answer</button>
+<button onclick="openGame('Draw & Guess')">🎨 Draw & Guess</button>
+<button onclick="openGame('Who Knows Whom Better')">🥰 Who Knows Whom Better</button>
+</div>
+</div>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+<script>
+
+console.log("Peehu & Utsav Gaming Hub ready!");
+</script>
+<body>
+  <h1>Peehu & Utsav Gaming Hub 🎮</h1>
+  <div>
+  <input id="playerName" placeholder="Apna naam likho">
+  <button onclick="createRoom()">Create Room</button>
+  <br><br>
+  <input id="roomCode" placeholder="Room code likho">
+  <button onclick="joinRoom()">Join Room</button>
+  <p id="status"></p>
+</div>
+<p>Welcome Peehu & Utsav!</p>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA-ZwLjjad0XqQP3UE6G7A1xHQqKEKvivA",
+  authDomain: "peehu-utsav-gaming-de5be.firebaseapp.com",
+  databaseURL: "https://peehu-utsav-gaming-de5be-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "peehu-utsav-gaming-de5be",
+  storageBucket: "peehu-utsav-gaming-de5be.firebasestorage.app",
+  messagingSenderId: "108093125811",
+  appId: "1:108093125811:web:afe260e115754d99dbacc6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+window.createRoom = async function() {
+  const name = document.getElementById("playerName").value.trim();
+
+  if (!name) {
+    alert("Pehle apna naam likho!");
+    return;
+  }
+
+  const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+  await set(ref(db, "rooms/" + code), {
+  player1: name,
+  player2: "",
+  status: "waiting"
+});
+
+document.getElementById("status").innerText = "Room Code: " + code;
+};
+window.joinRoom = async function() {
+  const name = document.getElementById("playerName").value.trim();
+  const code = document.getElementById("roomCode").value.trim().toUpperCase();
+
+  if (!name || !code) {
+    alert("Naam aur Room Code dono likho!");
+    return;
+  }
+
+  const roomRef = ref(db, "rooms/" + code);
+  const snapshot = await get(roomRef);
+
+  if (!snapshot.exists()) {
+    alert("Room nahi mila!");
+    return;
+  }
+
+  await set(ref(db, "rooms/" + code + "/player2"), name);
+
+  document.getElementById("status").innerText =
+    "Room join ho gaya! 🎮";
+};
+document.body.insertAdjacentHTML("beforeend", "<p>Firebase code loaded! ✅</p>");
+console.log("Firebase connected!");
+</script>
+</body>
+</html>
