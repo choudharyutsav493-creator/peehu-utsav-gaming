@@ -264,14 +264,7 @@ window.joinRoom = async function() {
   }
 };
 
-    status.innerText = "Room join ho gaya! 🎮";
-
-    startOnlineGame(code, "O");
-
-  } catch (error) {
-    status.innerText = "Error: " + error.message;
-  }
-};
+  
 
 function startOnlineGame(code, symbol) {
   multiplayerRoom = code;
