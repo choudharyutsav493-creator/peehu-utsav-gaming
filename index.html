@@ -240,15 +240,29 @@ window.joinRoom = async function() {
 
     const data = snapshot.val();
 
-    if (data.player2) {
+    if (
+      data.player2 &&
+      data.player2.trim().toLowerCase() !== name.toLowerCase()
+    ) {
       status.innerText = "Room pehle se full hai!";
       return;
     }
 
-    await update(roomRef, {
-      player2: name,
-      status: "playing"
-    });
+    if (!data.player2) {
+      await update(roomRef, {
+        player2: name,
+        status: "playing"
+      });
+    }
+
+    status.innerText = "Welcome " + data.player1 + " & " + name + " 💜";
+
+    startOnlineGame(code, "O");
+
+  } catch (error) {
+    status.innerText = "Error: " + error.message;
+  }
+};
 
     status.innerText = "Room join ho gaya! 🎮";
 
