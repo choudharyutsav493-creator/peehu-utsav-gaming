@@ -255,10 +255,11 @@ window.joinRoom = async function() {
       });
     }
 
-    status.innerText = "Welcome " + data.player1 + " & " + name + " 💜";
-
     startOnlineGame(code, "O");
 
+status.innerText = "Welcome " + data.player1 + " & " + name + " 💜";
+
+    
   } catch (error) {
     status.innerText = "Error: " + error.message;
   }
