@@ -337,7 +337,34 @@ window.playMove = async function(i) {
     renderBoard();
   }
 };
+window.createRoom = async function() {
+  const name = document.getElementById("playerName").value.trim();
+  const status = document.getElementById("status");
 
+  if (!name) {
+    alert("Pehle apna naam likho!");
+    return;
+  }
+
+  try {
+    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+    await set(ref(db, "rooms/" + code), {
+      player1: name,
+      player2: "",
+      status: "waiting",
+      board: ["","","","","","","","",""],
+      currentPlayer: "X",
+      winner: ""
+    });
+
+    status.innerText = "Room Code: " + code + " — Peehu ko bhejo! 💜";
+    startOnlineGame(code, "X");
+
+  } catch (error) {
+    status.innerText = "Error: " + error.message;
+  }
+};
 window.resetGame = async function() {
   board = ["","","","","","","","",""];
   currentPlayer = "X";
